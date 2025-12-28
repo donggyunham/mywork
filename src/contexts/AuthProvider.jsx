@@ -35,10 +35,16 @@ export function AuthProvider({children}) {
      */
     const logout = async () =>{
         try {
-            const response = await axios.post('/api/logout',       // request url
-                {},                         // request body 로그아웃은 body에 아무것도 안넣어서 보낸다.   
-                { withCredentials: true }
-            );
+            const response = await axios.post(
+                '/api/logout',
+            {},
+            {
+                headers: {
+                    Authorization: `Bearer ${accessToken}`
+                },
+                withCredentials: true
+            }
+        );
 
             if (response.data.success) {
                 console.log('로그아웃 성공');

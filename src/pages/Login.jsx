@@ -94,7 +94,7 @@ function Login() {
                 
                 // AuthContext에 서버로부터 받은 user 정보와 token을 저장한다.
                 // AuthProvider의 login()함수를 호출
-                login(response.data.data.user, response.data.data.accessToken)
+                login(response.data.data.user, response.data.data.accessToken);
 
                 navigate('/'); // 홈으로 페이지를 이동시킴
             } else {
@@ -122,7 +122,14 @@ function Login() {
 
     // 카카오 로그인을 요청을 백엔드 서버에 한다
     const handleKakaoLogin = () => {
-        window.location.href = '/api/oauth/kakao/login'
+        // 카카오 OAuth 처리 완료한 다음 최종적으로 결과를 받을 callback url
+        const callbackUrl = `${window.location.origin}/oauth/callback`;
+
+        // url을 인코딩하여 전달해야되므로
+        const encodedCallbackUrl = encodeURIComponent(callbackUrl);
+
+        window.location.href = `/api/oauth/kakao/login?redirectUrl=${encodedCallbackUrl}`;
+        // 위 요청에 대한 응답은 카카오 로그인 페이지. https://kauth.kakao.com/oauth/authorize?client_id=86e69bc47d238c761192f7e22c26814a&redirect_uri=http%3A%2F%2Flocalhost%3A8070%2Foauth%2Fkakao%2Fcallback&response_type=code&through_account=true&auth_tran_id=x7WyUL9eIPxe_DIgzVVFk3Qnrr0Qk5I42RosbyzzCg0gGwAAAZtdQN24&additional_auth_login=true
     }
 
     return (
@@ -163,8 +170,8 @@ function Login() {
                                 <button type="button"
                                     className="kakao-login-button"
                                     onClick={handleKakaoLogin}
-                                    disabled={isLoading}>
-                                    {isLoading ? '처리중 ...' : '카카오 로그인'}
+                                >  
+                                    카카오 로그인
                                 </button>
                             </div>
 
