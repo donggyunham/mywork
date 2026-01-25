@@ -42,7 +42,10 @@ function GNB() {
                             ) : isAuthenticated ?(
                                 <>
                                 {/* 사용자 정보 노출과 로그아웃 버튼 */}
-                                    <span className=''>{user.username}님</span>
+                                    <Link to="/profile" className='gnb-user-info'>
+                                    <img src={user.profileImage} className='gnb-user-image'></img>
+                                        <span className=''>{user.username}님</span>
+                                    </Link>
                                     <button onClick={handleLogout} className=''>로그아웃</button>
                                 </>
                             ) : (

@@ -70,7 +70,7 @@ function OAuthCallback() {
             if (status === 'success') {
                 console.log('카카오 로그인 성공');
                 console.log('Back-End 서버에 Access Token/Refresh Token을 요청해야 함.');
-                handleRequestToken();
+                await handleRequestToken();
                 return;
             }
 

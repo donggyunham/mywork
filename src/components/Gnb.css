@@ -78,3 +78,16 @@
     background: rgba(5,5,5,5,0.8);
     color: white;
 }
+
+.gnb-user-info {
+    background: rgba(5,5,5,5,0.8);
+    color: white;
+}
+
+.gnb-user-image {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0);
+}

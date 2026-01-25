@@ -5,6 +5,7 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import { AuthProvider } from './contexts/AuthProvider'
 import OAuthCallback from './pages/OAuthCallback'
+import Profile from './pages/Profile'
 
 function App() {
   return (
@@ -16,7 +17,8 @@ function App() {
             <Route path='/' element={<Home />}></Route>
             <Route path='/login' element={<Login />}></Route>
             <Route path='/signup' element={<Signup />}></Route>
-            <Route path='/oauth/callback' element={<OAuthCallback />}></Route>
+            <Route path='/oauth/kakao/callback' element={<OAuthCallback />}></Route>
+            <Route path='/profile' element={<Profile />}></Route>
           </Routes>
         </BrowserRouter>
       </AuthProvider>

@@ -1,0 +1,39 @@
+services:
+  # frontend라는 이름의 서비스 정의
+  frontend:
+    # container name 설정
+    container_name: auth-front
+
+    build:
+      # 현재 디렉토리를 빌드 대상으로 설정.
+      context: .
+      dockerfile: Dockerfile
+    
+    ports:
+      - "80:80"
+
+    # 네트워크 설정
+    networks:
+      - auth-network
+    #network_mode: bridge
+
+    # networks:
+      # front-end가 실행될 network 설정
+      # - bridge
+
+    # 컨테이너 재시작 정책: 수동중지 하지 않는 이상 항상 재시작
+    restart:
+      unless-stopped
+
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+# 네트워크 정의
+networks:
+  auth-network:
+    external: true
+    name: auth-network

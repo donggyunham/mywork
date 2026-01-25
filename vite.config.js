@@ -9,7 +9,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:8070',
+        target: 'http://localhost:8080/api',
         changeOrigin: true,
         rewrite: path => {
           //console.log('🔥 proxy hit:', path)

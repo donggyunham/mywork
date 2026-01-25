@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import GNB from '/src/components/GNB';
-import "./signup.css"
+import GNB from '/src/components/Gnb';
+import "./Signup.css"
 import axios from 'axios';
 
 function Login() {
@@ -123,7 +123,7 @@ function Login() {
     // 카카오 로그인을 요청을 백엔드 서버에 한다
     const handleKakaoLogin = () => {
         // 카카오 OAuth 처리 완료한 다음 최종적으로 결과를 받을 callback url
-        const callbackUrl = `${window.location.origin}/oauth/callback`;
+        const callbackUrl = `${window.location.origin}/oauth/kakao/callback`;
 
         // url을 인코딩하여 전달해야되므로
         const encodedCallbackUrl = encodeURIComponent(callbackUrl);

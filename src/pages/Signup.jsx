@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from 'axios';
-import GNB from '/src/components/GNB';
-import "./signup.css"
+import GNB from '/src/components/Gnb';
+import "./Signup.css"
 
 function Signup () {
 
